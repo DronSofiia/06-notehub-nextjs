@@ -37,6 +37,6 @@ export async function deleteNote(id: NoteId): Promise<Note> {
 }
 
 export async function fetchNoteById(id:string):Promise<Note> {
-    const { data } = await axios.get(`/notes/${id}`);
+    const { data } = await axios.get<Note>(`/notes/${id}`);
     return data;
 }

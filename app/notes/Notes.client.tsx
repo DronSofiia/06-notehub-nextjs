@@ -26,7 +26,8 @@ export default function NotesClient() {
   const { data, isError, isLoading } = useQuery({
     queryKey: ["notes", page, query],
     queryFn: () => fetchNotes(query, page),
-    placeholderData: keepPreviousData,
+      placeholderData: keepPreviousData,
+      refetchOnMount: false,
   });
 
   if (isLoading) {
